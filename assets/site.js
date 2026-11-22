@@ -1,6 +1,22 @@
 /* benzeen.app scripts: one file, so the Content-Security-Policy can allow scripts from this site only.
    Each part does nothing on pages without its elements. */
 
+/* Google Analytics (GA4). The loader is in each page's head; this sets it up without an inline script.
+   Visitors in the EEA, the UK and Switzerland start with analytics and ad storage denied, as Google's
+   consent mode expects; everyone else gets measurement. IP addresses aren't stored by GA4. */
+(function () {
+  var tag = document.querySelector('script[src^="https://www.googletagmanager.com/gtag/js"]');
+  if (!tag) return;
+  var id = tag.src.split("id=")[1];
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  var eea = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"];
+  gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", region: eea });
+  gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
+  gtag("js", new Date());
+  gtag("config", id);
+})();
+
 /* Gentle scroll-in for sections. */
 (function () {
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;

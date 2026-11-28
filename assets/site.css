@@ -363,3 +363,7 @@ html[lang="ar"] .band h2, html[lang="ar"] .end h2 { font-family: var(--arabic); 
 .doc .related ul { margin: 6px 0 0; padding-inline-start: 1.1em; }
 .doc .related li { margin: 6px 0; color: var(--ink-2); }
 .doc .related a { font-weight: 600; }
+
+/* Two-column list (e.g. Salik gates) */
+.doc ul.cols{columns:2;column-gap:2rem}
+.doc ul.cols li{break-inside:avoid}

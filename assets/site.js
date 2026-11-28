@@ -461,7 +461,7 @@ function bzStoreLink(href, ct) {
 /* Microsoft Clarity (heatmaps and session recordings), once its project id is filled in. Visitors whose
    time zone is in Europe get Clarity's no-cookie mode, matching how GA4 treats the EEA, UK and Switzerland. */
 (function () {
-  var CLARITY_ID = "";
+  var CLARITY_ID = "zkr22urf1b";
   if (!CLARITY_ID || location.hostname !== "benzeen.app") return;
   window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
   var tz = "";

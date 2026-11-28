@@ -15,6 +15,17 @@
   gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
   gtag("js", new Date());
   gtag("config", id);
+  /* Store clicks as a named event (mark app_store_click as a key event in GA4); beacon so it survives leaving the page. */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="apps.apple.com"], a[href*="play.google.com"]');
+    if (!a) return;
+    gtag("event", "app_store_click", {
+      store: a.href.indexOf("apple.com") > -1 ? "app_store" : "google_play",
+      page_lang: document.documentElement.lang || "",
+      link_url: a.href,
+      transport_type: "beacon"
+    });
+  });
 })();
 
 /* Gentle scroll-in for sections. */

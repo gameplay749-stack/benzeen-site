@@ -377,12 +377,12 @@
 /* App Store campaign tags (added 28 Nov 2026). Every App Store link gets ct=<page>, so App Store Connect
    (Analytics > Acquisition > Campaigns) shows which page each install came from. Apple only counts the
    campaign when pt (the provider token from App Store Connect's campaign link generator) is set. */
-var BZ_STORE = { pt: "", appUrl: "https://apps.apple.com/ae/app/benzeen-uae-fuel-car-costs/id6816716627" };
+var BZ_STORE = { pt: "129521830", appUrl: "https://apps.apple.com/ae/app/benzeen-uae-fuel-car-costs/id6816716627" };
 function bzPageKey() {
   var p = location.pathname.replace(/\.html$/, "").replace(/^\/+|\/+$/g, "");
   var ar = p === "ar" || p.indexOf("ar/") === 0;
   p = p.replace(/^ar\/?/, "") || "home";
-  return { slug: p, ar: ar, ct: (p + (ar ? "-ar" : "")).slice(0, 36) };
+  return { slug: p, ar: ar, ct: "web-" + (p + (ar ? "-ar" : "")).slice(0, 32) };
 }
 function bzStoreLink(href, ct) {
   try {

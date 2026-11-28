@@ -408,7 +408,7 @@ function bzStoreLink(href, ct) {
   var key = bzPageKey(), ar = key.ar;
   var lines = {
     fuel: ["Log fill-ups and see what your car really costs.", "سجّل تعبئات الوقود واعرف كم تكلّفك سيارتك فعلًا."],
-    toll: ["Benzeen counts your Salik and Darb tolls automatically.", "يحسب Benzeen رسوم سالك ودرب تلقائيًا."],
+    toll: ["Counts your Salik and Darb tolls automatically.", "يحسب رسوم سالك ودرب تلقائيًا."],
     fines: ["Keep your fines and car costs in one place.", "احفظ مخالفاتك وتكاليف سيارتك في مكان واحد."],
     any: ["Every dirham your car costs, in one free app.", "كل درهم تنفقه على سيارتك، في تطبيق مجاني واحد."]
   };

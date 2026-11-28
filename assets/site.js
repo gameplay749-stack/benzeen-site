@@ -307,3 +307,58 @@
   form.addEventListener("change", update);
   update();
 })();
+
+// Fine discount calculator (fine-discount-calculator): 35% within 60 days of the violation, 25% up to a year (data-hi, data-lo).
+(function () {
+  var form = document.getElementById("fd-calc");
+  if (!form) return;
+  var ar = document.documentElement.lang === "ar", loc = ar ? "ar-AE-u-nu-latn" : "en-GB";
+  var hi = parseFloat(form.getAttribute("data-hi")), lo = parseFloat(form.getAttribute("data-lo"));
+  var em = document.getElementById("fd-em"), date = document.getElementById("fd-date"), serious = document.getElementById("fd-serious");
+  var DAY = 86400000;
+  function midnight(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  if (!date.value) {
+    var start = midnight(new Date());
+    start.setDate(start.getDate() - parseInt(date.getAttribute("data-days-ago") || "0", 10));
+    date.value = start.getFullYear() + "-" + String(start.getMonth() + 1).padStart(2, "0") + "-" + String(start.getDate()).padStart(2, "0");
+  }
+  function num(id) {
+    var n = parseFloat(String(document.getElementById(id).value).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(",", "."));
+    return n > 0 ? n : 0;
+  }
+  function fmt(n) { return Math.round(n).toLocaleString(loc); }
+  function day(d) { return d.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" }); }
+  function update() {
+    var aed = num("fd-aed"), today = midnight(new Date()), p = String(date.value).split("-");
+    var v = p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : today;
+    if (isNaN(v) || v > today) v = today;
+    var end35 = new Date(v.getTime()); end35.setDate(end35.getDate() + 60);
+    var end25 = new Date(v.getTime()); end25.setFullYear(end25.getFullYear() + 1);
+    var rate = 0, when;
+    if (em.value === "other") {
+      when = ar ? "لا خصم دائم مؤكد في هذه الإمارات. تحقّق من تطبيق الشرطة، فقد تكون هناك حملة خصم." : "No standing discount we could confirm here. Check your police app in case a discount campaign is on.";
+    } else if (serious.checked) {
+      when = ar ? "المخالفات الجسيمة لا تحصل على خصم." : "Serious violations get no discount.";
+    } else if (today <= end35) {
+      rate = hi;
+      var left = Math.round((end35 - today) / DAY);
+      when = ar ? "خصم 35% حتى " + day(end35) + " (بقي " + fmt(left) + " يومًا)، ثم 25% حتى " + day(end25) + "."
+                : "35% off until " + day(end35) + " (" + fmt(left) + (left === 1 ? " day" : " days") + " left), then 25% off until " + day(end25) + ".";
+    } else if (today < end25) {
+      rate = lo;
+      when = ar ? "انتهى خصم 35% في " + day(end35) + ". خصم 25% حتى " + day(end25) + "."
+                : "The 35% ended on " + day(end35) + ". 25% off until " + day(end25) + ".";
+    } else {
+      when = ar ? "مرّت سنة على المخالفة، فلا خصم عليها." : "It's been more than a year, so there's no discount left.";
+    }
+    document.getElementById("fd-pay").textContent = fmt(aed * (1 - rate));
+    document.getElementById("fd-save").textContent = rate > 0
+      ? (ar ? "توفّر " + fmt(aed * rate) + " درهم" : "you save AED " + fmt(aed * rate))
+      : (ar ? "دون خصم" : "no discount");
+    document.getElementById("fd-when").textContent = when;
+  }
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  form.addEventListener("input", update);
+  form.addEventListener("change", update);
+  update();
+})();

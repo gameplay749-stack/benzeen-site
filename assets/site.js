@@ -422,7 +422,7 @@ function bzStoreLink(href, ct) {
   var icon = document.createElement("img");
   icon.src = "/assets/icon-192.png"; icon.alt = ""; icon.width = 40; icon.height = 40;
   var text = document.createElement("p");
-  var strong = document.createElement("strong"); strong.textContent = "Benzeen_";
+  var strong = document.createElement("strong"); strong.textContent = "Benzeen_"; strong.dir = "ltr";
   text.appendChild(strong); text.appendChild(document.createTextNode(" " + lines[topic][ar ? 1 : 0]));
   var go = document.createElement("a");
   go.className = "btn appbar-go"; go.rel = "noopener";

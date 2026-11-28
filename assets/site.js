@@ -373,3 +373,104 @@
   form.addEventListener("change", update);
   update();
 })();
+
+/* App Store campaign tags (added 28 Nov 2026). Every App Store link gets ct=<page>, so App Store Connect
+   (Analytics > Acquisition > Campaigns) shows which page each install came from. Apple only counts the
+   campaign when pt (the provider token from App Store Connect's campaign link generator) is set. */
+var BZ_STORE = { pt: "", appUrl: "https://apps.apple.com/ae/app/benzeen-uae-fuel-car-costs/id6816716627" };
+function bzPageKey() {
+  var p = location.pathname.replace(/\.html$/, "").replace(/^\/+|\/+$/g, "");
+  var ar = p === "ar" || p.indexOf("ar/") === 0;
+  p = p.replace(/^ar\/?/, "") || "home";
+  return { slug: p, ar: ar, ct: (p + (ar ? "-ar" : "")).slice(0, 36) };
+}
+function bzStoreLink(href, ct) {
+  try {
+    var u = new URL(href);
+    u.searchParams.set("ct", ct.slice(0, 40));
+    u.searchParams.set("mt", "8");
+    if (BZ_STORE.pt) u.searchParams.set("pt", BZ_STORE.pt);
+    return u.toString();
+  } catch (e) { return href; }
+}
+(function () {
+  var key = bzPageKey();
+  document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) { a.href = bzStoreLink(a.href, key.ct); });
+})();
+
+/* Sticky "Get the app" bar on guide pages, with a line that fits the topic. Hidden on Android (iPhone app
+   only for now), while the page's own App Store badge is on screen, and for 14 days after it's closed. */
+(function () {
+  var badge = document.querySelector(".cta-store");
+  if (!badge || /Android/i.test(navigator.userAgent)) return;
+  var STORE_KEY = "bz-appbar-closed";
+  try { var t = +localStorage.getItem(STORE_KEY); if (t && Date.now() - t < 14 * 864e5) return; } catch (e) {}
+  var key = bzPageKey(), ar = key.ar;
+  var lines = {
+    fuel: ["Log fill-ups and see what your car really costs.", "سجّل تعبئات الوقود واعرف كم تكلّفك سيارتك فعلًا."],
+    toll: ["Benzeen counts your Salik and Darb tolls automatically.", "يحسب Benzeen رسوم سالك ودرب تلقائيًا."],
+    fines: ["Keep your fines and car costs in one place.", "احفظ مخالفاتك وتكاليف سيارتك في مكان واحد."],
+    any: ["Every dirham your car costs, in one free app.", "كل درهم تنفقه على سيارتك، في تطبيق مجاني واحد."]
+  };
+  var topic = { "uae-fuel-prices": "fuel", "fuel-cost-per-trip": "fuel", "petrol-vs-diesel-vs-hybrid-uae": "fuel",
+    "ev-charging-cost-uae": "fuel", "salik-darb-toll-rates": "toll", "salik-monthly-cost": "toll",
+    "salik-top-up-and-fines": "toll", "uae-traffic-fines": "fines", "dubai-parking-fines": "fines",
+    "fog-rain-driving-fines": "fines" }[key.slug] || "any";
+  var bar = document.createElement("aside");
+  bar.className = "appbar";
+  bar.setAttribute("aria-label", ar ? "تطبيق Benzeen" : "Benzeen app");
+  var icon = document.createElement("img");
+  icon.src = "/assets/icon-192.png"; icon.alt = ""; icon.width = 40; icon.height = 40;
+  var text = document.createElement("p");
+  var strong = document.createElement("strong"); strong.textContent = "Benzeen_";
+  text.appendChild(strong); text.appendChild(document.createTextNode(" " + lines[topic][ar ? 1 : 0]));
+  var go = document.createElement("a");
+  go.className = "btn appbar-go"; go.rel = "noopener";
+  go.href = bzStoreLink(BZ_STORE.appUrl, key.ct + "-bar");
+  go.textContent = ar ? "حمّل التطبيق" : "Get the app";
+  var close = document.createElement("button");
+  close.type = "button"; close.className = "appbar-x"; close.textContent = "×";
+  close.setAttribute("aria-label", ar ? "إغلاق" : "Close");
+  close.addEventListener("click", function () {
+    bar.remove(); document.body.classList.remove("has-appbar");
+    try { localStorage.setItem(STORE_KEY, String(Date.now())); } catch (e) {}
+  });
+  bar.appendChild(icon); bar.appendChild(text); bar.appendChild(go); bar.appendChild(close);
+  document.body.appendChild(bar);
+  var shown = false, badgeVisible = false, scrolledEnough = false;
+  function sync() {
+    var want = scrolledEnough && !badgeVisible;
+    if (want !== shown) { shown = want; bar.classList.toggle("on", want); document.body.classList.toggle("has-appbar", want); }
+  }
+  addEventListener("scroll", function () { scrolledEnough = scrollY > innerHeight * 0.6; sync(); }, { passive: true });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { badgeVisible = es[0].isIntersecting; sync(); }).observe(badge);
+  }
+})();
+
+/* Cloudflare Web Analytics: cookieless page-view counts, so visits are counted even where GA4 consent is off. */
+(function () {
+  if (location.hostname !== "benzeen.app") return;
+  var s = document.createElement("script");
+  s.defer = true;
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  s.setAttribute("data-cf-beacon", '{"token": "c1a7558319a34aa8a10c83985b393bec"}');
+  document.head.appendChild(s);
+})();
+
+/* Microsoft Clarity (heatmaps and session recordings), once its project id is filled in. Visitors whose
+   time zone is in Europe get Clarity's no-cookie mode, matching how GA4 treats the EEA, UK and Switzerland. */
+(function () {
+  var CLARITY_ID = "";
+  if (!CLARITY_ID || location.hostname !== "benzeen.app") return;
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  var tz = "";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  if (/^Europe\/|^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)/.test(tz)) {
+    window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });
+  }
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.clarity.ms/tag/" + CLARITY_ID;
+  document.head.appendChild(s);
+})();

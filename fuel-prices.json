@@ -1,0 +1,175 @@
+{
+ "version": 1,
+ "updated": "2027-01-02",
+ "source": "UAE Fuel Price Committee",
+ "months": [
+  {
+   "month": "2025-02",
+   "super98": 2.74,
+   "special95": 2.63,
+   "eplus91": 2.55,
+   "diesel": 2.82
+  },
+  {
+   "month": "2025-03",
+   "super98": 2.73,
+   "special95": 2.61,
+   "eplus91": 2.54,
+   "diesel": 2.77
+  },
+  {
+   "month": "2025-04",
+   "super98": 2.57,
+   "special95": 2.46,
+   "eplus91": 2.38,
+   "diesel": 2.63
+  },
+  {
+   "month": "2025-05",
+   "super98": 2.58,
+   "special95": 2.47,
+   "eplus91": 2.39,
+   "diesel": 2.52
+  },
+  {
+   "month": "2025-06",
+   "super98": 2.58,
+   "special95": 2.47,
+   "eplus91": 2.39,
+   "diesel": 2.45
+  },
+  {
+   "month": "2025-07",
+   "super98": 2.7,
+   "special95": 2.58,
+   "eplus91": 2.51,
+   "diesel": 2.63
+  },
+  {
+   "month": "2025-08",
+   "super98": 2.69,
+   "special95": 2.57,
+   "eplus91": 2.5,
+   "diesel": 2.78
+  },
+  {
+   "month": "2025-09",
+   "super98": 2.7,
+   "special95": 2.58,
+   "eplus91": 2.51,
+   "diesel": 2.66
+  },
+  {
+   "month": "2025-10",
+   "super98": 2.77,
+   "special95": 2.66,
+   "eplus91": 2.58,
+   "diesel": 2.71
+  },
+  {
+   "month": "2025-11",
+   "super98": 2.63,
+   "special95": 2.51,
+   "eplus91": 2.44,
+   "diesel": 2.67
+  },
+  {
+   "month": "2025-12",
+   "super98": 2.7,
+   "special95": 2.58,
+   "eplus91": 2.51,
+   "diesel": 2.85
+  },
+  {
+   "month": "2026-01",
+   "super98": 2.53,
+   "special95": 2.42,
+   "eplus91": 2.34,
+   "diesel": 2.55
+  },
+  {
+   "month": "2026-02",
+   "super98": 2.45,
+   "special95": 2.33,
+   "eplus91": 2.26,
+   "diesel": 2.52
+  },
+  {
+   "month": "2026-03",
+   "super98": 2.59,
+   "special95": 2.48,
+   "eplus91": 2.4,
+   "diesel": 2.72
+  },
+  {
+   "month": "2026-04",
+   "super98": 3.39,
+   "special95": 3.28,
+   "eplus91": 3.2,
+   "diesel": 4.69
+  },
+  {
+   "month": "2026-05",
+   "super98": 3.66,
+   "special95": 3.55,
+   "eplus91": 3.48,
+   "diesel": 4.69
+  },
+  {
+   "month": "2026-06",
+   "super98": 3.95,
+   "special95": 3.83,
+   "eplus91": 3.76,
+   "diesel": 4.33
+  },
+  {
+   "month": "2026-07",
+   "super98": 3.4,
+   "special95": 3.29,
+   "eplus91": 3.21,
+   "diesel": 3.6
+  },
+  {
+   "month": "2026-08",
+   "super98": 3.6,
+   "special95": 3.49,
+   "eplus91": 3.41,
+   "diesel": 3.8
+  },
+  {
+   "month": "2026-09",
+   "super98": 3.8,
+   "special95": 3.69,
+   "eplus91": 3.61,
+   "diesel": 4.3
+  },
+  {
+   "month": "2026-10",
+   "super98": 4.4,
+   "special95": 4.28,
+   "eplus91": 4.21,
+   "diesel": 4.8
+  },
+  {
+   "month": "2026-11",
+   "super98": 4.16,
+   "special95": 4.04,
+   "eplus91": 3.97,
+   "diesel": 4.75
+  },
+  {
+   "month": "2026-12",
+   "super98": 3.28,
+   "special95": 3.16,
+   "eplus91": 3.09,
+   "diesel": 4.24
+  },
+  {
+   "month": "2027-01",
+   "super98": 3.07,
+   "special95": 2.95,
+   "eplus91": 2.88,
+   "diesel": 3.54
+  }
+ ]
+}
